@@ -160,6 +160,21 @@ npm run build
 
 ---
 
+## Deployment
+
+FinSight is pre-configured for one-step cloud deployment without code changes:
+
+- **Render (Recommended Free Persistent Container via `render.yaml` + `Dockerfile`):**
+  1. Connect `https://github.com/shrreyyaa/FinSight` in Render → **New → Blueprint**.
+  2. Render detects `render.yaml` and builds the multi-stage `Dockerfile` (compiling `frontend/dist` and serving both the React UI and FastAPI + SQLite from one public HTTPS URL).
+- **Railway (`Dockerfile`):**
+  1. Create a new project from `shrreyyaa/FinSight` on Railway; it builds the `Dockerfile` automatically and binds `$PORT`.
+- **Vercel (`vercel.json` + `api/index.py`):**
+  1. Import `shrreyyaa/FinSight` in Vercel or run `npx vercel --prod`.
+  2. Note: Without an external `DATABASE_URL` (e.g., Postgres), Vercel serverless runs SQLite in ephemeral `/tmp/finsight.db` (Rahul Sharma's demo profile and all calculations work automatically on every cold start, though newly created custom profiles do not persist across separate serverless instances).
+
+---
+
 ## Known Limitations
 
 - Prototype uses local SQLite storage with no user authentication / multi-tenant isolation.

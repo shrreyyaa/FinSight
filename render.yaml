@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: finsight
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./finsight.db
+      # Optional: add OPENAI_API_KEY or GEMINI_API_KEY in the Render dashboard
