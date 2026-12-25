@@ -5,6 +5,7 @@ __pycache__/
 backend/.venv/
 backend/*.db
 *.sqlite3
+.vercel_python_packages/
 
 # Node
 node_modules/
@@ -17,3 +18,4 @@ frontend/.vite/
 
 # OS
 .DS_Store
+.vercel
